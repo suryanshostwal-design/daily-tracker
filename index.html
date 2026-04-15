@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dawn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body data-theme="dawn">
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Force-close all modals immediately, even on browser session restore -->
+<script>
+  function closeAllModals() {
+    document.querySelectorAll('.modal-bg').forEach(function(m) {
+      m.classList.add('hidden');
+      m.style.display = 'none';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', closeAllModals);
+  window.addEventListener('pageshow', closeAllModals);
+</script>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-mark">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="white"/></svg>
+    </div>
+    <span class="brand-name">Daily OS</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-view="dashboard">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Dashboard
+    </button>
+    <button class="nav-item" data-view="today">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      Today
+    </button>
+    <button class="nav-item" data-view="planner">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/></svg>
+      Planner
+    </button>
+    <button class="nav-item" data-view="calendar">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+      Calendar
+    </button>
+    <button class="nav-item" data-view="stats">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Stats
+    </button>
+    <button class="nav-item" data-view="journal">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      Journal
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="sidebar-streak-badge" id="sidebarStreak">
+      <span>🔥</span><span id="sidebarStreakNum">0</span> day streak
+    </div>
+    <div class="sidebar-user" id="sidebarUser">Anonymous</div>
+    <div class="sidebar-shortcut">⌘K quick add</div>
+  </div>
+</aside>
+
+<!-- ══ MAIN ═════════════════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- ─── DASHBOARD ───────────────────────────────────────────────────────── -->
+  <section class="view active" id="view-dashboard">
+    <div class="page-top">
+      <div>
+        <h1 class="gradient-heading" id="dashGreeting">Good morning ⚡</h1>
+        <p class="page-sub" id="dashDate"></p>
+      </div>
+      <button class="btn-glow" id="dashAiBtn">✨ AI Review</button>
+    </div>
+
+    <!-- AI panel -->
+    <div class="ai-panel hidden" id="dashAiPanel">
+      <div class="ai-panel-hd"><span>✨ AI End-of-Day Review</span><button class="x-btn" id="closeDashAi">✕</button></div>
+      <div class="ai-panel-body" id="dashAiContent">Analysing your day…</div>
+    </div>
+
+    <!-- Hero row -->
+    <div class="dash-hero">
+      <!-- Completion ring -->
+      <div class="glass-card ring-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 140 140">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--a1)"/>
+                <stop offset="100%" stop-color="var(--a2)"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg"   cx="70" cy="70" r="58"/>
+            <circle class="ring-fill" cx="70" cy="70" r="58" id="mainRing"/>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-pct" id="ringPct">0%</div>
+            <div class="ring-lbl">Today</div>
+          </div>
+        </div>
+        <div class="ring-caption">Daily completion</div>
+      </div>
+
+      <!-- Right side: mood + quick stats -->
+      <div class="dash-right">
+        <!-- Mood -->
+        <div class="glass-card mood-card">
+          <div class="card-label">Today's mood</div>
+          <div class="mood-row" id="dashMoodRow">
+            <button class="mood-btn" data-mood="1" title="Terrible">😞</button>
+            <button class="mood-btn" data-mood="2" title="Bad">😕</button>
+            <button class="mood-btn" data-mood="3" title="Okay">😐</button>
+            <button class="mood-btn" data-mood="4" title="Good">😊</button>
+            <button class="mood-btn" data-mood="5" title="Amazing">🤩</button>
+          </div>
+        </div>
+
+        <!-- 4 mini stat pills -->
+        <div class="mini-stats">
+          <div class="mini-stat glass-card">
+            <div class="mini-val" id="mHabits">0/0</div>
+            <div class="mini-lbl">Habits</div>
+          </div>
+          <div class="mini-stat glass-card">
+            <div class="mini-val" id="mTasks">0/0</div>
+            <div class="mini-lbl">Tasks</div>
+          </div>
+          <div class="mini-stat glass-card">
+            <div class="mini-val" id="mFocus">0</div>
+            <div class="mini-lbl">Pomodoros</div>
+          </div>
+          <div class="mini-stat glass-card">
+            <div class="mini-val" id="mWater">0</div>
+            <div class="mini-lbl">Glasses 💧</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week summary strip -->
+    <div class="week-summary-strip">
+      <div class="wss-card"><div class="wss-val" id="wssHabits">—</div><div class="wss-lbl">Habits this week</div></div>
+      <div class="wss-card"><div class="wss-val" id="wssTasks">—</div><div class="wss-lbl">Tasks done</div></div>
+      <div class="wss-card"><div class="wss-val" id="wssBestDay">—</div><div class="wss-lbl">Best day %</div></div>
+      <div class="wss-card"><div class="wss-val" id="wssStreak">—</div><div class="wss-lbl">Top streak 🔥</div></div>
+    </div>
+
+    <!-- Weekly performance -->
+    <div class="glass-card">
+      <div class="card-hd">
+        <span class="card-title">This Week</span>
+        <span class="card-sub" id="weekRange"></span>
+      </div>
+      <div class="week-chart" id="weekChart"></div>
+    </div>
+
+    <!-- Today's habits quick view + quote -->
+    <div class="dash-bottom">
+      <div class="glass-card dash-habits-card">
+        <div class="card-hd"><span class="card-title">Habit Progress</span></div>
+        <div id="dashHabits" class="dash-habits-list"></div>
+      </div>
+      <div class="glass-card quote-card">
+        <div class="quote-icon">❝</div>
+        <p class="quote-text" id="quoteText"></p>
+        <p class="quote-author" id="quoteAuthor"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TODAY ───────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-today">
+    <div class="page-top">
+      <div>
+        <div class="date-nav">
+          <button class="date-nav-btn" id="prevDayBtn" title="Previous day">←</button>
+          <div>
+            <h1 id="todayHeading" class="gradient-heading">Today</h1>
+            <p class="page-sub" id="todaySubtext"></p>
+          </div>
+          <button class="date-nav-btn" id="nextDayBtn" title="Next day" disabled>→</button>
+        </div>
+      </div>
+      <button class="btn-glow" id="todayAiBtn">✨ AI Review</button>
+    </div>
+
+    <!-- AI panel -->
+    <div class="ai-panel hidden" id="todayAiPanel">
+      <div class="ai-panel-hd"><span>✨ AI End-of-Day Review</span><button class="x-btn" id="closeTodayAi">✕</button></div>
+      <div class="ai-panel-body" id="todayAiContent"></div>
+    </div>
+
+    <!-- Wellness row -->
+    <div class="wellness-row">
+
+      <div class="glass-card wellness-card">
+        <div class="card-label">Mood</div>
+        <div class="mood-row" id="todayMoodRow">
+          <button class="mood-btn" data-mood="1">😞</button>
+          <button class="mood-btn" data-mood="2">😕</button>
+          <button class="mood-btn" data-mood="3">😐</button>
+          <button class="mood-btn" data-mood="4">😊</button>
+          <button class="mood-btn" data-mood="5">🤩</button>
+        </div>
+      </div>
+
+      <div class="glass-card wellness-card">
+        <div class="card-label">Sleep last night</div>
+        <div class="sleep-row">
+          <input type="range" id="sleepSlider" min="0" max="12" step="0.5" value="0" class="sleep-slider" />
+          <span class="sleep-val" id="sleepVal">0h</span>
+        </div>
+        <div class="sleep-label" id="sleepLabel">Not tracked</div>
+      </div>
+
+      <div class="glass-card wellness-card">
+        <div class="card-label">Water intake</div>
+        <div class="water-glasses" id="waterGlasses"></div>
+        <div class="water-count" id="waterCount">0 / 8 glasses</div>
+      </div>
+
+      <div class="glass-card wellness-card pomodoro-card" id="pomodoroCard">
+        <div class="card-label">Focus timer</div>
+        <div class="pomo-display" id="pomoDisplay">25:00</div>
+        <div class="pomo-row">
+          <button class="pomo-btn" id="pomoStart">▶ Start</button>
+          <button class="pomo-btn pomo-reset" id="pomoReset">↺</button>
+        </div>
+        <div class="pomo-count">Sessions today: <strong id="pomoCount">0</strong></div>
+      </div>
+
+    </div>
+
+    <!-- Habits + Todos -->
+    <div class="two-col">
+
+      <div class="glass-card">
+        <div class="card-hd">
+          <span class="card-title">🎯 Habits</span>
+          <button class="pill-btn" id="openPickerToday">+ Add</button>
+        </div>
+        <div id="todayHabitsList"></div>
+        <div class="empty-msg hidden" id="habitsEmpty">
+          No habits yet. <button class="link-btn" id="openPickerToday2">Browse library →</button>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-hd">
+          <span class="card-title">✅ To-Do List</span>
+          <button class="pill-btn" id="addTodoBtn">+ Add</button>
+        </div>
+        <div class="inline-add hidden" id="todoAdd">
+          <input type="text" id="todoInput" placeholder="What needs doing?" />
+          <select id="todoPriority" class="priority-select">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+          <button class="pill-btn" id="todoSubmit">Add</button>
+          <button class="x-btn" id="todoCancel">✕</button>
+        </div>
+        <div id="todayTodoList"></div>
+        <div class="empty-msg hidden" id="todosEmpty">No tasks yet.</div>
+      </div>
+
+    </div>
+
+    <!-- Meetings -->
+    <div class="glass-card">
+      <div class="card-hd">
+        <span class="card-title">📋 Meetings &amp; Sessions</span>
+        <button class="pill-btn" id="addMeetingBtn">+ Log</button>
+      </div>
+      <div id="todayMeetingsList"></div>
+      <div class="empty-msg hidden" id="meetingsEmpty">No meetings logged today.</div>
+    </div>
+
+    <!-- Gratitude -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">🙏 Gratitude (3 things)</span></div>
+      <div class="gratitude-list">
+        <div class="gratitude-item"><span class="grat-num">1</span><input type="text" class="grat-input" data-idx="0" placeholder="I'm grateful for…" maxlength="120" /></div>
+        <div class="gratitude-item"><span class="grat-num">2</span><input type="text" class="grat-input" data-idx="1" placeholder="I'm grateful for…" maxlength="120" /></div>
+        <div class="gratitude-item"><span class="grat-num">3</span><input type="text" class="grat-input" data-idx="2" placeholder="I'm grateful for…" maxlength="120" /></div>
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">📝 Day Notes</span></div>
+      <textarea id="dayNotes" class="notes-ta" placeholder="Reflections, wins, thoughts…"></textarea>
+    </div>
+  </section>
+
+  <!-- ─── PLANNER ─────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-planner">
+    <div class="page-top">
+      <div>
+        <h1 class="gradient-heading">Day Planner</h1>
+        <p class="page-sub" id="plannerDateLabel"></p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <div class="date-nav" style="margin-bottom:0">
+          <button class="date-nav-btn" id="plannerPrevDay">←</button>
+          <button class="date-nav-btn" id="plannerNextDay" disabled>→</button>
+        </div>
+        <button class="btn-glow" id="addEventBtn">+ Add Block</button>
+      </div>
+    </div>
+
+    <!-- Week strip -->
+    <div class="planner-week-strip" id="plannerWeekStrip"></div>
+
+    <!-- Body: inbox + timeline -->
+    <div class="planner-body">
+
+      <!-- Left: Inbox -->
+      <div class="planner-inbox glass-card">
+        <div class="inbox-hd">
+          <span>📥 Inbox</span>
+          <span class="inbox-hint">Unscheduled</span>
+        </div>
+        <div id="plannerInbox"></div>
+      </div>
+
+      <!-- Right: Timeline -->
+      <div class="planner-timeline-wrap glass-card">
+        <div class="timeline-scroll">
+          <div class="timeline-inner" id="timelineInner">
+            <div class="current-time-line hidden" id="currentTimeLine">
+              <div class="ctl-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CALENDAR ─────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-calendar">
+    <div class="page-top">
+      <h1 class="gradient-heading">Calendar</h1>
+      <div class="toggle-group">
+        <button class="toggle-btn active" data-calview="heatmap">Heatmap</button>
+        <button class="toggle-btn" data-calview="monthly">Monthly</button>
+      </div>
+    </div>
+
+    <!-- Heatmap view -->
+    <div id="heatmapView">
+      <div class="glass-card">
+        <div class="card-hd">
+          <span class="card-title">Year Heatmap</span>
+          <div class="habit-filter-row" id="heatmapFilter"></div>
+        </div>
+        <div class="heatmap-legend">
+          <span class="legend-label">Less</span>
+          <div class="legend-squares" id="legendSquares"></div>
+          <span class="legend-label">More</span>
+        </div>
+        <div class="heatmap-wrap">
+          <div class="heatmap-months" id="heatmapMonths"></div>
+          <div class="heatmap-grid" id="heatmapGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly view -->
+    <div id="monthlyView" class="hidden">
+      <div class="glass-card">
+        <div class="card-hd">
+          <span class="card-title" id="calMonthTitle">Month</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="icon-btn" id="calPrev">‹</button>
+            <button class="icon-btn" id="calNext">›</button>
+          </div>
+        </div>
+        <div class="habit-filter-row" id="monthlyFilter"></div>
+        <div id="monthlyGrid"></div>
+      </div>
+    </div>
+
+    <!-- Day detail -->
+    <div class="glass-card hidden" id="dayDetail">
+      <div class="card-hd">
+        <span class="card-title" id="detailDate"></span>
+        <button class="x-btn" id="closeDetail">✕</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </section>
+
+  <!-- ─── JOURNAL ─────────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-journal">
+    <div class="page-top">
+      <div>
+        <h1 class="gradient-heading">Journal</h1>
+        <p class="page-sub" id="journalDate"></p>
+      </div>
+      <div class="journal-meta">
+        <div class="journal-streak-pill" id="journalStreakPill">📓 0 day streak</div>
+        <div class="journal-wc-pill" id="journalTotalWc">0 words today</div>
+      </div>
+    </div>
+
+    <div class="glass-card journal-prompt-card">
+      <div class="prompt-label">✨ Today's Writing Prompt</div>
+      <p class="prompt-text" id="dailyPrompt"></p>
+      <button class="pill-btn" id="usePromptBtn">Use this prompt →</button>
+    </div>
+
+    <div class="journal-sections">
+      <div class="glass-card journal-block">
+        <div class="journal-block-hd"><span>🌅 Morning Reflection</span><span class="j-wordcount" id="wc_morning">0 words</span></div>
+        <p class="journal-hint">How are you feeling? What are your intentions for today?</p>
+        <textarea class="journal-ta" id="j_morning" placeholder="Start your day with intention. What do you want to accomplish? How do you feel right now?"></textarea>
+      </div>
+
+      <div class="glass-card journal-block">
+        <div class="journal-block-hd"><span>☀️ Midday Check-in</span><span class="j-wordcount" id="wc_midday">0 words</span></div>
+        <p class="journal-hint">How is the day going? Any unexpected moments?</p>
+        <textarea class="journal-ta" id="j_midday" placeholder="Check in with yourself at midday. What's been happening? How's your energy?"></textarea>
+      </div>
+
+      <div class="two-col">
+        <div class="glass-card journal-block">
+          <div class="journal-block-hd"><span>⭐ Highlights &amp; Wins</span><span class="j-wordcount" id="wc_highlights">0 words</span></div>
+          <p class="journal-hint">What went well? What are you proud of today?</p>
+          <textarea class="journal-ta" id="j_highlights" placeholder="Big or small — every win counts."></textarea>
+        </div>
+        <div class="glass-card journal-block">
+          <div class="journal-block-hd"><span>💪 Challenges &amp; Growth</span><span class="j-wordcount" id="wc_challenges">0 words</span></div>
+          <p class="journal-hint">What was difficult? What did you learn from it?</p>
+          <textarea class="journal-ta" id="j_challenges" placeholder="What got hard today? What would you do differently?"></textarea>
+        </div>
+      </div>
+
+      <div class="glass-card journal-block">
+        <div class="journal-block-hd"><span>🌙 Evening Reflection</span><span class="j-wordcount" id="wc_evening">0 words</span></div>
+        <p class="journal-hint">How do you feel about today overall?</p>
+        <textarea class="journal-ta" id="j_evening" placeholder="Wind down and reflect. How was today? What are you grateful for?"></textarea>
+      </div>
+
+      <div class="glass-card journal-block">
+        <div class="journal-block-hd"><span>🎯 Tomorrow's Intention</span><span class="j-wordcount" id="wc_intention">0 words</span></div>
+        <p class="journal-hint">One thing you want to focus on tomorrow.</p>
+        <textarea class="journal-ta" id="j_intention" placeholder="What's your intention for tomorrow?"></textarea>
+      </div>
+
+      <div class="glass-card journal-block">
+        <div class="journal-block-hd"><span>✍️ Free Write</span><span class="j-wordcount" id="wc_free">0 words</span></div>
+        <p class="journal-hint">No structure, no rules. Just write whatever is on your mind.</p>
+        <textarea class="journal-ta journal-ta-lg" id="j_free" placeholder="Let it all out. Stream of consciousness, ideas, feelings, random thoughts — anything goes here..."></textarea>
+      </div>
+    </div>
+
+    <div class="glass-card">
+      <div class="card-hd">
+        <span class="card-title">📚 Past Entries</span>
+        <input type="text" id="journalSearch" class="journal-search-input" placeholder="🔍 Search entries…" />
+      </div>
+      <div id="pastEntriesList"></div>
+    </div>
+  </section>
+
+  <!-- ─── STATS ─────────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-stats">
+    <div class="page-top">
+      <h1 class="gradient-heading">Statistics</h1>
+    </div>
+
+    <!-- All-time counter row -->
+    <div class="stats-counters">
+      <div class="glass-card counter-card">
+        <div class="counter-icon">🎯</div>
+        <div class="counter-val" id="cntHabits">0</div>
+        <div class="counter-lbl">Habits completed</div>
+      </div>
+      <div class="glass-card counter-card">
+        <div class="counter-icon">✅</div>
+        <div class="counter-val" id="cntTasks">0</div>
+        <div class="counter-lbl">Tasks done</div>
+      </div>
+      <div class="glass-card counter-card">
+        <div class="counter-icon">📋</div>
+        <div class="counter-val" id="cntMeetings">0</div>
+        <div class="counter-lbl">Sessions logged</div>
+      </div>
+      <div class="glass-card counter-card">
+        <div class="counter-icon">🍅</div>
+        <div class="counter-val" id="cntPomodoros">0</div>
+        <div class="counter-lbl">Focus sessions</div>
+      </div>
+      <div class="glass-card counter-card">
+        <div class="counter-icon">📅</div>
+        <div class="counter-val" id="cntDays">0</div>
+        <div class="counter-lbl">Days tracked</div>
+      </div>
+      <div class="glass-card counter-card">
+        <div class="counter-icon">💧</div>
+        <div class="counter-val" id="cntWater">0</div>
+        <div class="counter-lbl">Glasses of water</div>
+      </div>
+    </div>
+
+    <!-- 30-day bar chart -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">30-Day Habit Completion</span></div>
+      <div class="bar-chart-wrap" id="barChart"></div>
+    </div>
+
+    <!-- Streaks leaderboard -->
+    <div class="two-col">
+      <div class="glass-card">
+        <div class="card-hd"><span class="card-title">🔥 Current Streaks</span></div>
+        <div id="streakBoard"></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-hd"><span class="card-title">🏆 Best Streaks Ever</span></div>
+        <div id="bestStreakBoard"></div>
+      </div>
+    </div>
+
+    <!-- Mood chart -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">😊 Mood Trend (Last 14 Days)</span></div>
+      <div class="mood-chart-wrap" id="moodChart"></div>
+    </div>
+  </section>
+
+  <!-- ─── SETTINGS ─────────────────────────────────────────────────────────── -->
+  <section class="view" id="view-settings">
+    <div class="page-top"><h1 class="gradient-heading">Settings</h1></div>
+
+    <!-- Profile -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">👤 Profile</span></div>
+      <div class="setting-row">
+        <label class="setting-label">Your name</label>
+        <div style="display:flex;gap:10px">
+          <input type="text" id="nameInput" class="setting-input" placeholder="Your name…" maxlength="30" />
+          <button class="pill-btn" id="saveName">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Themes -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">🎨 Theme</span></div>
+      <div class="theme-grid" id="themeGrid"></div>
+    </div>
+
+    <!-- Habits -->
+    <div class="glass-card">
+      <div class="card-hd">
+        <span class="card-title">🎯 My Habits</span>
+        <button class="pill-btn" id="openPickerSettings">+ Browse library</button>
+      </div>
+      <div id="habitsSettingsList"></div>
+      <div class="empty-msg hidden" id="habitsSettingsEmpty">No habits yet.</div>
+    </div>
+
+    <!-- Reminders -->
+    <div class="glass-card">
+      <div class="card-hd">
+        <span class="card-title">🔔 Reminders</span>
+        <button class="pill-btn" id="addReminderBtn">+ Add</button>
+      </div>
+      <div class="inline-add hidden" id="reminderAdd">
+        <input type="text" id="reminderLabel" placeholder="Reminder name…" maxlength="60" />
+        <input type="time" id="reminderTime" value="21:00" />
+        <button class="pill-btn" id="reminderSubmit">Set</button>
+        <button class="x-btn" id="reminderCancel">✕</button>
+      </div>
+      <div id="remindersList"></div>
+      <p class="hint">Requires browser notification permission.</p>
+    </div>
+
+    <!-- AI -->
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-title">✨ AI Settings (Claude)</span></div>
+      <p class="hint" style="margin-bottom:12px">Get a free key at <strong>console.anthropic.com</strong> → API Keys. Stored only in your browser.</p>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input type="password" id="apiKeyInput" class="setting-input" placeholder="sk-ant-api03-…" style="font-family:monospace" />
+        <button class="pill-btn" id="saveApiKey">Save</button>
+      </div>
+      <p class="hint success" id="apiKeyStatus" style="margin-top:8px"></p>
+    </div>
+
+    <!-- Data -->
+    <div class="glass-card danger-card">
+      <div class="card-hd"><span class="card-title">🗂️ Data</span></div>
+      <div class="data-row"><div><strong>Export</strong><p class="hint">Download all your data as JSON.</p></div><button class="pill-btn green" id="exportBtn">↓ Export JSON</button></div>
+      <div class="data-row"><div><strong>Clear all data</strong><p class="hint">Permanently delete everything.</p></div><button class="btn-danger" id="clearDataBtn">Clear data</button></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ MEETING MODAL ════════════════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="meetingModal">
+  <div class="modal">
+    <div class="modal-hd"><h2 id="meetingModalTitle">Log Meeting / Session</h2><button class="x-btn" id="closeMeetingModal">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>Title *</label><input type="text" id="meetingTitle" class="field-input" placeholder="e.g. Team standup, Study session…" maxlength="80" /></div>
+      <div class="field"><label>How did it go?</label>
+        <div class="rating-row" id="ratingRow">
+          <button class="rating-opt" data-r="great">🚀 Great</button>
+          <button class="rating-opt" data-r="good">👍 Good</button>
+          <button class="rating-opt" data-r="okay">😐 Okay</button>
+          <button class="rating-opt" data-r="bad">😔 Rough</button>
+        </div>
+      </div>
+      <div class="field"><label>Duration</label>
+        <select id="meetingDuration" class="field-input">
+          <option value="">— select —</option>
+          <option value="15">15 min</option><option value="30">30 min</option>
+          <option value="45">45 min</option><option value="60">1 hour</option>
+          <option value="90">1.5 hours</option><option value="120">2 hours</option>
+          <option value="180">3+ hours</option>
+        </select>
+      </div>
+      <div class="field"><label>Notes / What happened</label><textarea id="meetingNotes" class="field-input field-ta" rows="3" placeholder="Key points, decisions, outcomes…"></textarea></div>
+      <div class="field"><label>What did you learn?</label><textarea id="meetingLearned" class="field-input field-ta" rows="2" placeholder="Insights, takeaways…"></textarea></div>
+      <div class="field"><label>Action items</label><textarea id="meetingActions" class="field-input field-ta" rows="2" placeholder="Follow-up tasks or next steps…"></textarea></div>
+    </div>
+    <div class="modal-ft"><button class="btn-outline" id="cancelMeeting">Cancel</button><button class="btn-glow" id="saveMeeting">Save</button></div>
+  </div>
+</div>
+
+<!-- ══ HABIT PICKER MODAL ════════════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="pickerModal">
+  <div class="modal modal-xl">
+    <div class="modal-hd"><h2>Habit Library</h2><button class="x-btn" id="closePicker">✕</button></div>
+    <div class="picker-search-bar">
+      <input type="text" id="pickerSearch" class="field-input" placeholder="🔍 Search habits…" />
+    </div>
+    <div class="picker-cats" id="pickerCats"></div>
+    <div class="picker-grid" id="pickerGrid"></div>
+    <div class="modal-ft"><span class="hint" id="pickerNote"></span><button class="btn-glow" id="donePicker">Done</button></div>
+  </div>
+</div>
+
+<!-- ══ EVENT / TIME-BLOCK MODAL ═════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="eventModal">
+  <div class="modal modal-sm">
+    <div class="modal-hd">
+      <h2 id="eventModalTitle">Add Time Block</h2>
+      <button class="x-btn" id="closeEventModal">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label class="setting-label">Title</label>
+        <input type="text" id="eventTitle" class="setting-input" placeholder="What are you doing?" maxlength="60" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label class="setting-label">Start time</label>
+          <input type="time" id="eventStart" class="setting-input" value="09:00" />
+        </div>
+        <div>
+          <label class="setting-label">Duration</label>
+          <select id="eventDuration" class="setting-input">
+            <option value="15">15 min</option>
+            <option value="30" selected>30 min</option>
+            <option value="45">45 min</option>
+            <option value="60">1 hour</option>
+            <option value="90">1.5 hours</option>
+            <option value="120">2 hours</option>
+            <option value="180">3 hours</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="setting-label">Type</label>
+        <div class="event-type-row" id="eventTypeRow">
+          <button class="etype-btn active" data-etype="task">✅ Task</button>
+          <button class="etype-btn" data-etype="focus">🍅 Focus</button>
+          <button class="etype-btn" data-etype="meeting">👥 Meeting</button>
+          <button class="etype-btn" data-etype="exercise">💪 Exercise</button>
+          <button class="etype-btn" data-etype="break">☕ Break</button>
+          <button class="etype-btn" data-etype="personal">🌿 Personal</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-ft" style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn-outline" id="cancelEvent">Cancel</button>
+      <button class="btn-glow" id="saveEvent">Add Block</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ QUICK ADD MODAL (⌘K) ══════════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="quickModal">
+  <div class="modal modal-sm">
+    <div class="modal-hd"><h2>⚡ Quick Add</h2><button class="x-btn" id="closeQuick">✕</button></div>
+    <div class="modal-body">
+      <div class="quick-type-row">
+        <button class="quick-type active" data-qt="todo">✅ Task</button>
+        <button class="quick-type" data-qt="habit">🎯 Habit done</button>
+        <button class="quick-type" data-qt="note">📝 Note</button>
+      </div>
+      <input type="text" id="quickInput" class="field-input" placeholder="Type here…" />
+      <div id="quickHabitPick" class="hidden"></div>
+    </div>
+    <div class="modal-ft"><button class="btn-outline" id="cancelQuick">Cancel</button><button class="btn-glow" id="submitQuick">Add</button></div>
+  </div>
+</div>
+
+<!-- ══ JOURNAL ENTRY VIEWER ═══════════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="journalViewModal">
+  <div class="modal modal-xl">
+    <div class="modal-hd">
+      <h2 id="journalViewDate">Journal Entry</h2>
+      <button class="x-btn" id="closeJournalView">✕</button>
+    </div>
+    <div class="modal-body" id="journalViewBody"></div>
+    <div class="modal-ft"><button class="btn-glow" id="closeJournalView2">Close</button></div>
+  </div>
+</div>
+
+<!-- ══ API KEY MODAL ══════════════════════════════════════════════════════════ -->
+<div class="modal-bg hidden" id="apiModal">
+  <div class="modal">
+    <div class="modal-hd"><h2>Set up AI Reviews ✨</h2><button class="x-btn" id="closeApiModal">✕</button></div>
+    <div class="modal-body">
+      <div style="text-align:center;padding:12px 0 8px"><div style="font-size:48px;margin-bottom:14px">✨</div>
+        <p style="font-size:14px;color:var(--t2);line-height:1.7">AI reviews analyse your day and give you personalised coaching. You need a free Anthropic API key.</p>
+      </div>
+      <div class="steps-box">
+        <div class="step-row"><span class="step-num">1</span> Go to <strong>console.anthropic.com</strong></div>
+        <div class="step-row"><span class="step-num">2</span> Sign up / log in (free)</div>
+        <div class="step-row"><span class="step-num">3</span> Click <strong>API Keys → Create Key</strong></div>
+        <div class="step-row"><span class="step-num">4</span> Paste it below</div>
+      </div>
+      <div class="field"><label>API Key</label><input type="password" id="apiModalInput" class="field-input" placeholder="sk-ant-api03-…" /></div>
+      <p class="hint">Stored only in your browser. Never sent anywhere except Anthropic's API.</p>
+    </div>
+    <div class="modal-ft"><button class="btn-outline" id="cancelApiModal">Cancel</button><button class="btn-glow" id="saveApiModal">Save &amp; Generate Review</button></div>
+  </div>
+</div>
+
+<!-- ══ TOAST + CONFETTI ══════════════════════════════════════════════════════ -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
